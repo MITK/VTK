@@ -3698,6 +3698,11 @@ void vtkOpenGLPolyDataMapper::RenderPieceFinish(vtkRenderer* ren, vtkActor*)
     {
       this->TimeToDraw = 0.0001;
     }
+
+    // Only renders with cells start the timer and count up. Without this
+    // reset, each following render of an input without cells would stop the
+    // timer again without having started it.
+    this->TimerQueryCounter = 1;
   }
 
   if (!this->EdgeValues.empty())
